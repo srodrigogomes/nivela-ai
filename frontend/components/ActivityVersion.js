@@ -1,3 +1,7 @@
+// A IA às vezes já manda a letra na alternativa ("A) 158"). Tiramos essa letra
+// para não aparecer duas vezes ("a) A) 158"), já que a tela coloca a sua própria letra.
+const semLetra = (texto) => texto.replace(/^[A-Da-d][).]\s+/, "");
+
 export default function ActivityVersion({ versao }) {
   return (
     <div className="space-y-4">
@@ -13,7 +17,7 @@ export default function ActivityVersion({ versao }) {
               <ul className="mt-2 space-y-1 text-sm">
                 {questao.alternativas.map((alternativa, i) => (
                   <li key={alternativa}>
-                    {String.fromCharCode(97 + i)}) {alternativa}
+                    {String.fromCharCode(97 + i)}) {semLetra(alternativa)}
                   </li>
                 ))}
               </ul>
